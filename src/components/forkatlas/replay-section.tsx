@@ -189,7 +189,7 @@ function BranchCard({
         )}
       >
         <span className="uppercase tracking-[0.12em] text-graphite">verification · </span>
-        {verified ? `"${branch.evidence}"` : "pending hidden tests"}
+        {verified ? `"${branch.verifyDetail}"` : "pending hidden tests"}
       </p>
 
       <button

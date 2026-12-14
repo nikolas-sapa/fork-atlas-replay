@@ -8,7 +8,7 @@ import { Hero } from "@/components/forkatlas/hero";
 import { MatrixSection } from "@/components/forkatlas/matrix";
 import { ReceiptsSection } from "@/components/forkatlas/receipts";
 import { ReplaySection } from "@/components/forkatlas/replay-section";
-import { BRANCHES, RUN, type BranchId } from "@/lib/forkatlas-data";
+import { BRANCHES, RUN, SOUNDINGS, type BranchId } from "@/lib/forkatlas-data";
 
 const TITLE = "forkatlas — cache-race / N=2 counterfactual replay";
 const DESCRIPTION =
@@ -38,14 +38,14 @@ const NAV: readonly (readonly [string, string])[] = [
 ];
 
 const MARGINALIA: readonly { value: string; top: string; side: "left" | "right" }[] = [
-  { value: "21.6", top: "6%", side: "left" },
-  { value: "18.3", top: "14%", side: "right" },
-  { value: "33.0", top: "27%", side: "left" },
-  { value: "27.5", top: "39%", side: "right" },
-  { value: "41.2", top: "52%", side: "left" },
-  { value: "36.8", top: "64%", side: "right" },
-  { value: "44.9", top: "77%", side: "left" },
-  { value: "52.1", top: "90%", side: "right" },
+  { value: SOUNDINGS[0], top: "6%", side: "left" },
+  { value: SOUNDINGS[1], top: "14%", side: "right" },
+  { value: SOUNDINGS[2], top: "27%", side: "left" },
+  { value: SOUNDINGS[3], top: "39%", side: "right" },
+  { value: SOUNDINGS[0], top: "52%", side: "left" },
+  { value: SOUNDINGS[1], top: "64%", side: "right" },
+  { value: SOUNDINGS[2], top: "77%", side: "left" },
+  { value: SOUNDINGS[3], top: "90%", side: "right" },
 ];
 
 function Index() {
@@ -60,7 +60,7 @@ function Index() {
       <CompassRose />
       <div className="hidden xl:block">
         {MARGINALIA.map((m) => (
-          <Sounding key={m.value} value={m.value} className={m.side === "left" ? "left-4" : "right-4"} style={{ top: m.top }} />
+          <Sounding key={m.top} value={m.value} className={m.side === "left" ? "left-4" : "right-4"} style={{ top: m.top }} />
         ))}
       </div>
 

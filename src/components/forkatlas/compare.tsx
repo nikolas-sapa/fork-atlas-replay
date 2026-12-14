@@ -1,4 +1,4 @@
-import { COMPARE, CONVERGENCE, RUN, type CompareArm } from "@/lib/forkatlas-data";
+import { COMPARE, CONVERGENCE, RUN, verificationPercent, type CompareArm } from "@/lib/forkatlas-data";
 import { fmtDuration } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,10 @@ function Lanes({ arm }: { arm: CompareArm }) {
       {arm.lanes.map((lane, i) => {
         const pass = lane.verdict === "pass";
         const width = lane.finishSec === null ? 100 : (lane.finishSec / RUN.totalSec) * 100;
+        const verificationWidth =
+          lane.finishSec !== null && lane.verifyStartSec !== null
+            ? verificationPercent(lane.verifyStartSec, lane.finishSec)
+            : 22;
         return (
           <div key={lane.id} className="grid grid-cols-[2rem_minmax(0,1fr)_4.5rem] items-center gap-3 font-mono text-xs">
             <span className="font-semibold text-ink">{lane.id}</span>
@@ -20,9 +24,10 @@ function Lanes({ arm }: { arm: CompareArm }) {
                 </span>
                 <span
                   className={cn(
-                    "relative w-[22%] border-l",
+                    "relative border-l",
                     pass ? "border-success bg-success-tint text-success" : "border-error bg-error-tint text-error",
                   )}
+                  style={{ width: `${verificationWidth}%` }}
                 >
                   <Dither level={4} />
                 </span>
@@ -53,14 +58,16 @@ function Telemetry() {
           <div key={bar.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)_2.5rem] items-center gap-3 font-mono text-[11px]">
             <span className="tracking-[0.12em] text-graphite">{bar.label}</span>
             <div className="relative h-3 border border-wash-3 bg-paper">
-              <span
-                className="fa-fill absolute inset-y-0 left-0 text-ocean"
-                style={{ ...stagger(i + 2), width: `${bar.value * 100}%` }}
-              >
-                <Dither level={4} className="dither-fine" />
-              </span>
+              {bar.value === null ? null : (
+                <span
+                  className="fa-fill absolute inset-y-0 left-0 text-ocean"
+                  style={{ ...stagger(i + 2), width: `${bar.value * 100}%` }}
+                >
+                  <Dither level={4} className="dither-fine" />
+                </span>
+              )}
             </div>
-            <span className="text-right tabular-nums text-ink">{bar.value.toFixed(2)}</span>
+            <span className="text-right tabular-nums text-ink">{bar.value === null ? "—" : bar.value.toFixed(2)}</span>
           </div>
         ))}
       </div>

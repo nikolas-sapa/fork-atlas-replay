@@ -10,7 +10,7 @@ export function ReceiptsSection() {
     ["Aggregate VM time", fmtDuration(totals.vmSec)],
     ["VM spend", fmtUsd(totals.vmSpend)],
     ["Total tokens", fmtTokens(totals.tokens)],
-    ["Cost per green", totals.costPerGreen === null ? "n/a" : fmtUsd(totals.costPerGreen)],
+    ["Cost per green", fmtUsd(totals.costPerGreen)],
   ];
 
   return (

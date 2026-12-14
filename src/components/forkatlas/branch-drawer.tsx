@@ -2,7 +2,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
 import { branchTokens, type Branch } from "@/lib/forkatlas-data";
-import { fmtDuration, fmtTokens, fmtUsd } from "@/lib/format";
+import { fmtCaptured, fmtDuration, fmtTokens, fmtUsd } from "@/lib/format";
 
 import { Dither, Eyebrow, VerdictStamp } from "./chrome";
 
@@ -49,17 +49,17 @@ function Receipt({ branch }: { branch: Branch }) {
         </Dialog.Title>
         <VerdictStamp verdict={branch.verdict} animate />
       </div>
-      <Dialog.Description className="mt-4 text-sm leading-relaxed text-ink">{branch.detail}</Dialog.Description>
+      <Dialog.Description className="mt-4 text-sm leading-relaxed text-ink">{branch.verifyDetail}</Dialog.Description>
 
       <Block title="Identity">
         <Cells
           items={[
             ["strategy", branch.strategy],
-            ["machine", branch.machine],
-            ["sandbox", branch.sandbox],
-            ["conversation", branch.conversation],
+            ["machine", fmtCaptured(branch.machine)],
+            ["sandbox", fmtCaptured(branch.sandbox)],
+            ["conversation", fmtCaptured(branch.conversation)],
             ["branch wall time", fmtDuration(o.verifyEnd)],
-            ["initial hash", branch.initialHash],
+            ["initial hash", fmtCaptured(branch.initialHash)],
           ]}
         />
       </Block>
@@ -112,24 +112,28 @@ function Receipt({ branch }: { branch: Branch }) {
             [-] collapse
           </span>
         </summary>
-        <pre className="overflow-x-auto border-t border-ink/25 bg-paper p-3 font-mono text-[11px] leading-5 text-ink">
-          {branch.patch.split("\n").map((line, i) => (
-            <div
-              key={i}
-              className={
-                line.startsWith("+") && !line.startsWith("+++")
-                  ? "bg-success-tint text-success"
-                  : line.startsWith("-") && !line.startsWith("---")
-                    ? "bg-error-tint text-error"
-                    : line.startsWith("@@")
-                      ? "text-ocean"
-                      : "text-graphite"
-              }
-            >
-              {line || " "}
-            </div>
-          ))}
-        </pre>
+        {branch.patch === null ? (
+          <p className="border-t border-ink/25 bg-paper p-3 font-mono text-xs text-graphite">—</p>
+        ) : (
+          <pre className="overflow-x-auto border-t border-ink/25 bg-paper p-3 font-mono text-[11px] leading-5 text-ink">
+            {branch.patch.split("\n").map((line, i) => (
+              <div
+                key={i}
+                className={
+                  line.startsWith("+") && !line.startsWith("+++")
+                    ? "bg-success-tint text-success"
+                    : line.startsWith("-") && !line.startsWith("---")
+                      ? "bg-error-tint text-error"
+                      : line.startsWith("@@")
+                        ? "text-ocean"
+                        : "text-graphite"
+                }
+              >
+                {line || " "}
+              </div>
+            ))}
+          </pre>
+        )}
       </details>
     </>
   );
