@@ -74,9 +74,11 @@ describe("forkatlas frozen data", () => {
     const [b1, b2] = BRANCHES;
     const b1Share = verificationPercent(b1.offsets.verifyStart, b1.offsets.verifyEnd);
     const b2Share = verificationPercent(b2.offsets.verifyStart, b2.offsets.verifyEnd);
+    if (b1Share === null || b2Share === null) throw new Error("Captured verification intervals must be measurable");
     expect(b1Share).toBeCloseTo(27.4066, 4);
     expect(b2Share).toBeCloseTo(14.1526, 4);
     expect(b2Share).toBeLessThan(b1Share);
+    expect(verificationPercent(null, null)).toBeNull();
   });
 
   it("has version-guard in every branch and atomic-persistence in 3 of 7", () => {

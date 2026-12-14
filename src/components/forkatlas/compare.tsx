@@ -10,28 +10,34 @@ function Lanes({ arm }: { arm: CompareArm }) {
       {arm.lanes.map((lane, i) => {
         const pass = lane.verdict === "pass";
         const width = lane.finishSec === null ? 100 : (lane.finishSec / RUN.totalSec) * 100;
-        const verificationWidth =
-          lane.finishSec !== null && lane.verifyStartSec !== null
-            ? verificationPercent(lane.verifyStartSec, lane.finishSec)
-            : 22;
+        const verificationWidth = verificationPercent(lane.verifyStartSec, lane.finishSec);
         return (
           <div key={lane.id} className="grid grid-cols-[2rem_minmax(0,1fr)_4.5rem] items-center gap-3 font-mono text-xs">
             <span className="font-semibold text-ink">{lane.id}</span>
             <div className="relative h-6 border border-hairline bg-wash-1">
-              <div className="fa-fill absolute inset-y-0 left-0 flex" style={{ ...stagger(i), width: `${width}%` }}>
-                <span className="relative flex-1 text-ocean">
-                  <Dither level={2} />
-                </span>
+              {verificationWidth === null ? (
                 <span
-                  className={cn(
-                    "relative border-l",
-                    pass ? "border-success bg-success-tint text-success" : "border-error bg-error-tint text-error",
-                  )}
-                  style={{ width: `${verificationWidth}%` }}
+                  className="absolute inset-0 flex items-center justify-center text-[10px] text-graphite"
+                  aria-label="Verification interval not captured"
                 >
-                  <Dither level={4} />
+                  —
                 </span>
-              </div>
+              ) : (
+                <div className="fa-fill absolute inset-y-0 left-0 flex" style={{ ...stagger(i), width: `${width}%` }}>
+                  <span className="relative flex-1 text-ocean">
+                    <Dither level={2} />
+                  </span>
+                  <span
+                    className={cn(
+                      "relative border-l",
+                      pass ? "border-success bg-success-tint text-success" : "border-error bg-error-tint text-error",
+                    )}
+                    style={{ width: `${verificationWidth}%` }}
+                  >
+                    <Dither level={4} />
+                  </span>
+                </div>
+              )}
             </div>
             <span className={cn("text-right tabular-nums", pass ? "text-success" : "text-error")}>
               {lane.finishSec === null ? "fail" : fmtDuration(lane.finishSec)}

@@ -255,8 +255,9 @@ export function receiptTotals() {
   return { greens, vmSec, vmSpend, tokens, cost, costPerGreen };
 }
 
-/** Verification slice as a percentage of the branch's own wall time. */
-export function verificationPercent(verifyStartSec: number, verifyEndSec: number): number {
+/** Verification slice as a percentage of branch wall time, or null when uncaptured. */
+export function verificationPercent(verifyStartSec: number | null, verifyEndSec: number | null): number | null {
+  if (verifyStartSec === null || verifyEndSec === null) return null;
   return ((verifyEndSec - verifyStartSec) / verifyEndSec) * 100;
 }
 
