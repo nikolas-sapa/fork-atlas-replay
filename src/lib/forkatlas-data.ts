@@ -168,7 +168,7 @@ export const CONVERGENCE = {
   bars: [
     { label: "MECHANISM", value: 0.5 },
     { label: "FILES", value: 0.75 },
-    { label: "TOKENS", value: null },
+    { label: "TOKENS", value: 0.75 },
     { label: "LINES", value: 0.35 },
   ],
   chips: [
@@ -176,6 +176,7 @@ export const CONVERGENCE = {
     { name: "atomic-persistence", shared: true },
     { name: "error-tolerant-json", shared: true },
     { name: "write-serialization", shared: false },
+    { name: "global-serialization", shared: false },
     { name: "cache-write-through", shared: false },
   ],
 } as const;

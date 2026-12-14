@@ -41,7 +41,7 @@ describe("forkatlas frozen data", () => {
     expect(b2.verifyDetail).toBe(b1.verifyDetail);
   });
 
-  it("renders every uncaptured cost, token and identity field as an em dash", () => {
+  it("renders every uncaptured cost, token-usage and identity field as an em dash", () => {
     for (const branch of BRANCHES) {
       expect([branch.vmSpendUsd, branch.costUsd, branch.tokensIn, branch.tokensOut, branchTokens(branch)]).toEqual([
         null,
@@ -59,7 +59,23 @@ describe("forkatlas frozen data", () => {
       expect(fmtCaptured(branch.initialHash)).toBe("—");
       expect(branch.patch).toBeNull();
     }
-    expect(CONVERGENCE.bars.find((bar) => bar.label === "TOKENS")?.value).toBeNull();
+  });
+
+  it("uses the verified convergence bars and complete r1 mechanism chips", () => {
+    expect(CONVERGENCE.bars).toEqual([
+      { label: "MECHANISM", value: 0.5 },
+      { label: "FILES", value: 0.75 },
+      { label: "TOKENS", value: 0.75 },
+      { label: "LINES", value: 0.35 },
+    ]);
+    expect(CONVERGENCE.chips).toEqual([
+      { name: "version-guard", shared: true },
+      { name: "atomic-persistence", shared: true },
+      { name: "error-tolerant-json", shared: true },
+      { name: "write-serialization", shared: false },
+      { name: "global-serialization", shared: false },
+      { name: "cache-write-through", shared: false },
+    ]);
   });
 
   it("totals wall time but leaves uncaptured receipt metrics blank", () => {
