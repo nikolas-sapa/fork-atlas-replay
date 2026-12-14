@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Experiment data is frozen static constants in `src/lib/forkatlas-data.ts`; UI derives totals from it. Why: the app is a no-backend research artifact, numbers must have one source.
+- Dither fills use the `dither-1..5` utilities (Bayer SVG tiles as CSS masks, colour from `currentColor`), never hard-coded tile colours. Why: keeps the palette in `src/styles.css` tokens.
+- Instrument UI lives in `src/components/forkatlas/`; shared chrome (Eyebrow, Ticks, Dither, VerdictStamp) comes from `chrome.tsx`. Why: one implementation of each signature texture.
+- Every animation must degrade under `prefers-reduced-motion` (CSS global rule plus `prefersReducedMotion()` for JS-driven motion).
