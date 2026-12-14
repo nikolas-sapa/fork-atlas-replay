@@ -7,6 +7,7 @@ export const getRouter = () => {
   const queryClient = new QueryClient();
 
   const router = createRouter({
+    basepath: "/fork-atlas-replay",
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
